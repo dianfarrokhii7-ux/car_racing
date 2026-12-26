@@ -57,3 +57,18 @@ GitHub برای نگهداری سورس پروژه است. GitHub Pages فقط �
 - Added a proper race countdown gate so driving input begins after the countdown.
 
 After replacing the files in your GitHub repository, redeploy the Render Web Service. For a cached browser build, do a hard refresh (`Ctrl + Shift + R`).
+
+
+## v1.2.0 — DESERT OVERDRIVE visual upgrade
+
+- Default featured environment is now REDLINE DESERT: a long open desert highway with sweeping bends, wide shoulders, lane markings, roadside reflectors, mesas, dunes, cacti, tire marks, atmospheric dust and a start gantry.
+- Vehicle models rebuilt with sculpted beveled body shells, sloped glass canopies, forged multi-spoke wheels, brake discs, LED signatures, carbon splitters/diffusers, side skirts, vents, mirrors and GT aero.
+- Added a procedural equirectangular reflection environment for metallic paint, richer desert material noise, road normal/roughness maps, warmer directional lighting, tighter moving soft-shadow coverage, contact-shadow decals, fog and bloom.
+- Desert mode is a long point-to-point race. The HUD shows distance percentage; AI opponents follow the desert route.
+
+The app still loads Three.js and its post-processing modules from jsDelivr, so the browser needs access to that CDN. Render serves the game and Socket.IO server; GitHub stores the source.
+
+
+### Local verification
+
+`node --check public/main.js` passes. A full browser/WebGL render could not be verified in this build environment because outbound access to jsDelivr is unavailable; the client imports Three.js from jsDelivr at runtime.

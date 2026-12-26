@@ -1,8 +1,8 @@
 {
   "name": "apex-racing",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
-  "description": "A 3D browser racing game prototype with offline AI and online rooms.",
+  "description": "APEX RACING — 3D browser racing prototype with REDLINE DESERT, AI and online rooms.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
