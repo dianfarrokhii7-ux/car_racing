@@ -1,13 +1,14 @@
 {
   "name": "apex-racing",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
-  "description": "APEX RACING — bundled 3D desert racing game with offline AI and online rooms.",
+  "description": "APEX RACING — fixed startup, 3D desert racing, offline AI and online rooms.",
   "main": "server.js",
   "scripts": {
     "build": "vite build public --outDir ../dist --emptyOutDir",
     "start": "node server.js",
-    "dev": "vite public --host 0.0.0.0"
+    "dev": "vite public --host 0.0.0.0",
+    "check": "node --check public/main.js && node --check server.js"
   },
   "engines": {
     "node": ">=18"

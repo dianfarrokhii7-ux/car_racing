@@ -299,6 +299,8 @@ function makeDesertTerrain(){
   return geo;
 }
 function addDesertScenery(){
+  // Build the centerline first: shoulders, road markings, rails and AI all depend on it.
+  const desertRoadGeometry = makeDesertRoad();
   scene.background=new THREE.Color(0xe4a56e);scene.fog=new THREE.FogExp2(0xc98e60,.00034);keyLight.target.position.set(0,0,0);keyLight.position.set(-80,120,60);
   const sand=makeDesertTexture();sand.wrapS=sand.wrapT=THREE.RepeatWrapping;sand.repeat.set(28,28);
   const sandNormal=canvasTexture((ctx,s)=>{const im=ctx.createImageData(s,s);for(let i=0;i<im.data.length;i+=4){const n=118+Math.random()*24;im.data[i]=n;im.data[i+1]=n;im.data[i+2]=255;im.data[i+3]=255}ctx.putImageData(im,0,0)},512,false);
@@ -319,7 +321,7 @@ function addDesertScenery(){
   const shoulderGeo=(()=>{const ps=[],ix=[],uv=[];const seg=760;for(let i=0;i<=seg;i++){const t=i/seg,p=desertCurve.getPointAt(t),tan=desertCurve.getTangentAt(t),n=new THREE.Vector3(tan.z,0,-tan.x).normalize();for(const side of [-1,1]){const v=p.clone().addScaledVector(n,side*15.5);ps.push(v.x,.025,v.z);uv.push(t*30,(side+1)/2)}}for(let i=0;i<seg;i++){let a=i*2;ix.push(a,a+2,a+1,a+1,a+2,a+3)}const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(ps,3));b.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));b.setIndex(ix);b.computeVertexNormals();return b})();
   worldGroup.add(new THREE.Mesh(shoulderGeo,new THREE.MeshStandardMaterial({color:0x9b704d,roughness:1,side:THREE.DoubleSide})));
   const roadMat=new THREE.MeshStandardMaterial({map:roadTexture,normalMap:roadNormal,normalScale:new THREE.Vector2(.55,.55),roughnessMap:roadRough,roughness:.84,metalness:.03,side:THREE.DoubleSide});
-  const road=new THREE.Mesh(makeDesertRoad(),roadMat);road.receiveShadow=true;worldGroup.add(road);
+  const road=new THREE.Mesh(desertRoadGeometry,roadMat);road.receiveShadow=true;worldGroup.add(road);
   // Continuous steel guard rails on both sides of the open desert highway.
   const railMat=new THREE.MeshStandardMaterial({color:0x777d82,metalness:.78,roughness:.28});
   for(const side of [-1,1]){
