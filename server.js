@@ -1,5 +1,5 @@
 const http=require('http'),fs=require('fs'),path=require('path'),{WebSocketServer}=require('ws');
-const server=http.createServer((q,r)=>{r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});fs.createReadStream(path.join(__dirname,'public/index.html')).pipe(r)});
+const server=http.createServer((q,r)=>{if(q.url.startsWith('/car.glb')){r.writeHead(200,{'Content-Type':'model/gltf-binary','Content-Length':fs.statSync(path.join(__dirname,'public/car.glb')).size});return fs.createReadStream(path.join(__dirname,'public/car.glb')).pipe(r)}r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});fs.createReadStream(path.join(__dirname,'public/index.html')).pipe(r)});
 const rooms=new Map();let nid=1;
 const txt=s=>String(s||'').replace(/[<>&"']/g,'').slice(0,14)||'Racer';
 const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888888';
