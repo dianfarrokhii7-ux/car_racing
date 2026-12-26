@@ -49,3 +49,11 @@ GitHub برای نگهداری سورس پروژه است. GitHub Pages فقط �
 ## محدوده فنی نسخه اولیه
 
 این یک Prototype قابل بازی است. رانندگی آرکید، ربات‌های مسیرمحور، تایمر دور، لابی آنلاین و همگام‌سازی موقعیت بازیکنان پیاده‌سازی شده‌اند. برای حفظ کارایی مرورگر، برخی جلوه‌های سنگین مانند subsurface scattering فیزیکی کامل و planar reflection واقعی آب در این نسخه به‌صورت تقریبی اجرا شده‌اند و می‌توانند در مرحله بعد ارتقا پیدا کنند.
+
+## Patch 1.0.1 — Fix buttons and 3D car loading
+
+- Added a browser import map for the bare `three` module specifier used by Three.js post-processing addons. Without it, the browser rejected the module graph before `main.js` could run, which disabled all UI interactions and prevented the 3D car from rendering.
+- Corrected world cleanup to detach scene objects through Three.js APIs before disposing resources.
+- Added a proper race countdown gate so driving input begins after the countdown.
+
+After replacing the files in your GitHub repository, redeploy the Render Web Service. For a cached browser build, do a hard refresh (`Ctrl + Shift + R`).
