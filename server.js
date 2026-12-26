@@ -3,15 +3,18 @@ const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
 const crypto = require('crypto');
+const fs = require('fs');
+const DIST_DIR = path.join(__dirname, 'dist');
+const WEB_DIR = fs.existsSync(DIST_DIR) ? DIST_DIR : path.join(__dirname, 'public');
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: true }, pingInterval: 25000, pingTimeout: 20000 });
 const PORT = process.env.PORT || 3000;
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(WEB_DIR));
 app.get('/health', (_req, res) => res.json({ ok: true, game: 'APEX RACING' }));
-app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+app.get('*', (_req, res) => res.sendFile(path.join(WEB_DIR, 'index.html')));
 
 const rooms = new Map();
 const cleanName = (value, fallback = 'Racer') => String(value || fallback).trim().replace(/[<>]/g, '').slice(0, 18) || fallback;
