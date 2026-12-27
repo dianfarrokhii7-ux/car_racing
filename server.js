@@ -1,9 +1,9 @@
 const http=require('http'),fs=require('fs'),path=require('path'),{WebSocketServer}=require('ws');
-const server=http.createServer((q,r)=>{if(q.url.startsWith('/car.glb')){r.writeHead(200,{'Content-Type':'model/gltf-binary','Content-Length':fs.statSync(path.join(__dirname,'public/car.glb')).size});return fs.createReadStream(path.join(__dirname,'public/car.glb')).pipe(r)}r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});fs.createReadStream(path.join(__dirname,'public/index.html')).pipe(r)});
+const server=http.createServer((q,r)=>{const f=/^\/(car|p9x8|focus|onyx)\.glb/.exec(q.url);if(f){const g=path.join(__dirname,'public',f[1]+'.glb');r.writeHead(200,{'Content-Type':'model/gltf-binary','Content-Length':fs.statSync(g).size});return fs.createReadStream(g).pipe(r)}r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});fs.createReadStream(path.join(__dirname,'public/index.html')).pipe(r)});
 const rooms=new Map();let nid=1;
 const txt=s=>String(s||'').replace(/[<>&"']/g,'').slice(0,14)||'Racer';
 const col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#888888';
-const car=c=>({m:Math.min(4,Math.max(0,c?.m|0)),body:col(c?.body),stripe:col(c?.stripe),wheel:col(c?.wheel),glass:col(c?.glass),glow:col(c?.glow),light:col(c?.light),spoiler:(c?.spoiler|0)%3,finish:(c?.finish|0)%3});
+const car=c=>({m:Math.min(3,Math.max(0,c?.m|0)),body:col(c?.body),stripe:col(c?.stripe),wheel:col(c?.wheel),glass:col(c?.glass),glow:col(c?.glow),light:col(c?.light),spoiler:(c?.spoiler|0)%3,finish:(c?.finish|0)%3});
 const num=(v,a,b)=>Math.min(b,Math.max(a,v|0));
 const send=(w,o)=>w.readyState===1&&w.send(JSON.stringify(o));
 const all=(r,o,skip)=>r.players.forEach(p=>p!==skip&&send(p,o));

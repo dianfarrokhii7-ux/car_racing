@@ -10,3 +10,7 @@
 
 ## Credits
 "2021 Lamborghini Countach LPI 800-4" by Lexyc16 (https://sketchfab.com/Lexyc16), CC BY-NC 4.0, simplified and recolored. Non-commercial use only.
+- Peugeot 9X8 by amogusstrikesback2, CC BY 4.0
+- Ford Focus RS 2010 by vecarz, CC BY-NC-SA 4.0
+- Peugeot Onyx Concept by Ddiaz Design, CC BY-NC-SA 4.0
+All modified (simplified, recolored).
